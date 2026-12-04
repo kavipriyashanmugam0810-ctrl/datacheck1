@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="DataCheck finds missing values, duplicates and badly formatted data in CSV and Excel files. Everything runs in your browser.">
+<title>Dashboard – DataCheck</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B454F5"/><stop offset="1" stop-color="#F0529E"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#bm)"/><path d="M18 33l9 9 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">DataCheck</span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4v9zm9 7h7v-9h-7v9zM4 20h7v-5H4v5zm9-11h7V4h-7v5z"/></svg>Dashboard</a>
+      <a href="#upload" data-nav="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3.5v6h-3V8H7l5-5zM5 17h14v3H5v-3z"/></svg>Upload</a>
+      <a href="#preview" data-nav="preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v3H3V5zm0 5h18v3H3v-3zm0 5h12v3H3v-3z"/></svg>Data preview</a>
+      <a href="#validate" data-nav="validate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.2l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>Validate</a>
+      <a href="#results" data-nav="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zm2 10v3h2v-3H7zm4-5v8h2V9h-2zm4 3v5h2v-5h-2z"/></svg>Results</a>
+      <a href="#reports" data-nav="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 12h8v2H9v-2zm0 4h8v2H9v-2z"/></svg>Reports</a>
+    </nav>
+    <p class="side-foot">Your files stay in this browser. Nothing is uploaded.</p>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg></button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      <div class="top-actions">
+        <button type="button" id="newValidation" class="btn btn-ghost">New validation</button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm-1-5h2v3h-2V2zm0 17h2v3h-2v-3zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM5.6 4.2l2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4zm12.7 12.7l2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4zM16.9 5.7l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- Dashboard -->
+      <section class="screen" id="screen-dashboard" aria-labelledby="pageTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <h2>Check a file</h2>
+            <p>Find missing values, duplicates and badly formatted data in a CSV or Excel file. Everything stays on your device.</p>
+          </div>
+          <div class="dropzone" id="dashDrop" role="button" tabindex="0" aria-label="Drop a CSV or Excel file here, or press Enter to browse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3.5v6h-3V8H7l5-5zM5 17h14v3H5v-3z"/></svg>
+            <strong>Drop files here</strong>
+            <span>CSV, XLSX or XLS, up to 25 MB each</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="dashBrowse" data-act="browse-dash">Browse files</button>
+            <button type="button" class="btn" id="dashSample" data-act="sample-dash">Try sample data</button>
+            <button type="button" class="btn" id="dashNew" data-act="new">New validation</button>
+            <button type="button" class="btn btn-accent-outline" id="dashContinue" data-act="goto" data-to="validate" hidden>Continue with current file</button>
+          </div>
+          <input type="file" id="dashFile" accept=".csv,.xlsx,.xls" multiple hidden>
+        </div>
+        <p class="showing" id="dashShowing" aria-live="polite"></p>
+        <div class="tiles" id="dashTiles"></div>
+        <div class="dash-grid">
+          <section class="card" id="dashQuality"></section>
+          <section class="card" id="dashBars"></section>
+          <section class="card" id="dashActivity"></section>
+        </div>
+      </section>
+
+      <!-- Upload -->
+      <section class="screen" id="screen-upload" hidden>
+        <p class="lead">Add one or more files. You can mix CSV and Excel files, then choose which one to check.</p>
+        <div class="dropzone dropzone-lg" id="upDrop" role="button" tabindex="0" aria-label="Drop CSV or Excel files here, or press Enter to browse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3.5v6h-3V8H7l5-5zM5 17h14v3H5v-3z"/></svg>
+          <strong>Drop files here</strong>
+          <span>CSV, XLSX or XLS, up to 25 MB each</span>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary" id="upBrowse" data-act="browse-up">Browse files</button>
+          <button type="button" class="btn" id="upSample" data-act="sample-up">Try sample data</button>
+          <button type="button" class="btn" id="upPreview" data-act="goto" data-to="preview" hidden>Preview data</button>
+          <button type="button" class="btn btn-quiet" id="upClear" data-act="clear-all" hidden>Clear all</button>
+        </div>
+        <input type="file" id="upFile" accept=".csv,.xlsx,.xls" multiple hidden>
+        <section class="card"><h3>Your files</h3><div id="upTable"></div></section>
+      </section>
+
+      <!-- Data preview -->
+      <section class="screen" id="screen-preview" hidden>
+        <section class="card" id="pvBody"></section>
+      </section>
+
+      <!-- Validate -->
+      <section class="screen" id="screen-validate" hidden>
+        <section class="card" id="vaBody"></section>
+      </section>
+
+      <!-- Results -->
+      <section class="screen" id="screen-results" hidden>
+        <div id="rsBody"></div>
+      </section>
+
+      <!-- Reports -->
+      <section class="screen" id="screen-reports" hidden>
+        <section class="card">
+          <h3>Download reports</h3>
+          <p class="muted" id="rpSource"></p>
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary" id="rpIssues" data-act="dl-issues">Download issues CSV</button>
+            <button type="button" class="btn" id="rpExcel" data-act="dl-excel">Download Excel report</button>
+            <button type="button" class="btn" id="rpSummary" data-act="dl-summary">Download summary CSV</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3>Session history</h3><button type="button" class="btn btn-small btn-quiet" id="rpClear" data-act="clear-history" hidden>Clear history</button></div>
+          <div id="rpHistory"></div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="spinner-overlay" id="spinner" hidden role="status" aria-live="polite"><div class="spinner-box"><div class="spinner" aria-hidden="true"></div><span id="spinnerLabel">Working…</span></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="validation.js"></script>
+<script src="upload.js"></script>
+<script src="reports.js"></script>
+<script src="dashboard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

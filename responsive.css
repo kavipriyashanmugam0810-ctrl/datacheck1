@@ -1,0 +1,44 @@
+/* DataCheck responsive rules: mobile drawer, stacked tables, reduced motion. */
+@media (max-width: 1000px) {
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .icon-btn.menu-btn { display: inline-grid; }
+  .sidebar {
+    position: fixed; z-index: 50; top: 0; left: 0; bottom: 0; width: min(290px, 86vw); height: auto;
+    transform: translateX(-102%); visibility: hidden; transition: transform .26s ease, visibility 0s linear .26s;
+    box-shadow: 18px 0 50px rgba(10, 0, 25, .45);
+  }
+  body.nav-open .sidebar { transform: none; visibility: visible; transition-delay: 0s; }
+  body.nav-open { overflow: hidden; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  main { padding-top: 1rem; }
+  .topbar { gap: .5rem; }
+  .page-title { font-size: 1.25rem; }
+  #newValidation { display: none; }
+  .hero-actions .btn, .step-actions .btn { flex: 1 1 100%; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .bar-label { grid-column: 1 / -1; }
+  .bar-track { grid-column: 1; }
+  .donut-wrap { width: 150px; margin: 0 auto; }
+  .toolbar .field { flex: 1 1 100%; }
+  .toasts { left: 1rem; right: 1rem; width: auto; bottom: .75rem; }
+  .pager { justify-content: center; }
+
+  /* Tables with data-label stack into cards on phones. */
+  table.stack-sm, table.stack-sm tbody, table.stack-sm tr, table.stack-sm td { display: block; width: 100%; }
+  table.stack-sm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack-sm tr { padding: .6rem .2rem; border-top: 1px solid var(--line); }
+  table.stack-sm tbody tr:first-child { border-top: 0; }
+  table.stack-sm td { border: 0; display: flex; justify-content: space-between; gap: 1rem; padding: .25rem .8rem; text-align: right; }
+  table.stack-sm td::before { content: attr(data-label); font-weight: 700; color: var(--muted); text-align: left; flex: none; }
+  table.stack-sm td.actions { justify-content: flex-end; }
+  table.stack-sm td.actions::before { content: none; }
+  table.stack-sm td.val { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
